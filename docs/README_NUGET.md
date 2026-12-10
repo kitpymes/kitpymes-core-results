@@ -45,7 +45,7 @@ public Result<UserDto> Handle(GetUserQuery query)
 
     if (user is null)
     {
-        return Error.NotFound("Users.NoExiste", "El usuario no existe."); // conversión implícita desde Error
+        return Error.NotFound("Users.NotFound", "El usuario no existe."); // conversión implícita desde Error
     }
 
     return Result.Success(new UserDto(user));
