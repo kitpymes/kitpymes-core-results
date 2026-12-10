@@ -38,7 +38,7 @@ namespace Kitpymes.Core.Results.Tests
         {
             var fields = new List<FieldError>
             {
-                new ("Email", "Validations.Requerido", "El email es obligatorio."),
+                new ("Email", "Validations.Required", "El email es obligatorio."),
                 new ("Nombre", "Validations.LongitudMaxima", "El nombre es demasiado largo."),
             };
 
@@ -52,10 +52,10 @@ namespace Kitpymes.Core.Results.Tests
         [TestMethod]
         public void Validation_Passing_FieldsAndChangingSourceAfter_Returns_ErrorUnchanged()
         {
-            var fields = new List<FieldError> { new ("Email", "Validations.Requerido", "Obligatorio.") };
+            var fields = new List<FieldError> { new ("Email", "Validations.Required", "Obligatorio.") };
 
             var actual = Error.Validation("Users.DatosInvalidos", "Datos inválidos.", fields);
-            fields.Add(new ("Nombre", "Validations.Requerido", "Obligatorio."));
+            fields.Add(new ("Nombre", "Validations.Required", "Obligatorio."));
 
             Assert.AreEqual(1, actual.Fields.Count);
         }
@@ -132,21 +132,21 @@ namespace Kitpymes.Core.Results.Tests
         [TestMethod]
         public void FieldError_Passing_Values_Returns_SameValues()
         {
-            var actual = new FieldError("Email", "Validations.Requerido", "Obligatorio.");
+            var actual = new FieldError("Email", "Validations.Required", "Obligatorio.");
 
             Assert.AreEqual("Email", actual.Field);
-            Assert.AreEqual("Validations.Requerido", actual.Code);
+            Assert.AreEqual("Validations.Required", actual.Code);
             Assert.AreEqual("Obligatorio.", actual.Message);
-            Assert.AreEqual("Email: Validations.Requerido - Obligatorio.", actual.ToString());
+            Assert.AreEqual("Email: Validations.Required - Obligatorio.", actual.ToString());
         }
 
         [TestMethod]
-        [DataRow(null, "Validations.Requerido", "Obligatorio.", "field")]
-        [DataRow(" ", "Validations.Requerido", "Obligatorio.", "field")]
+        [DataRow(null, "Validations.Required", "Obligatorio.", "field")]
+        [DataRow(" ", "Validations.Required", "Obligatorio.", "field")]
         [DataRow("Email", "", "Obligatorio.", "code")]
         [DataRow("Email", "requerido", "Obligatorio.", "code")]
         [DataRow("Email", "Validations.Campo Requerido", "Obligatorio.", "code")]
-        [DataRow("Email", "Validations.Requerido", null, "message")]
+        [DataRow("Email", "Validations.Required", null, "message")]
         public void FieldError_Passing_EmptyValue_Throws_ArgumentExceptionWithItsName(string? field, string? code, string? message, string expectedParam)
         {
             var exception = Assert.ThrowsExactly<ArgumentException>(() => new FieldError(field!, code!, message!));

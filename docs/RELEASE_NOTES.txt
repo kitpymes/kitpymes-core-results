@@ -1,3 +1,8 @@
+# v.1.2.2
+Parche: el ejemplo de código de FieldError estaba en español.
+- El mensaje de la ArgumentException de FieldError con un código mal formado, y su documentación, ponen como ejemplo Validations.Required (antes, Validations.Requerido). Los códigos de error van en inglés. Sólo cambia el texto del mensaje.
+- El empaquetado valida la API contra la 1.2.1.
+
 # v.1.2.1
 - CAMBIO DE COMPORTAMIENTO (la API pública no cambia): ResultOptionsError.WithErrors(tuplas), y con él ApiResult.BadRequest(tuplas), suma los mensajes de un campo repetido en vez de quedarse sólo con el último. Antes, [("Email", "m1"), ("Email", "m2")] daba Email: ["m2"]; ahora da Email: ["m1", "m2"], en orden y sin repetidos. Es lo mismo que ya hacía WithErrors(diccionario) desde la 1.1.1. Venía de ToAddOrUpdate de Kitpymes.Core.Shared 2.0.1. Quien dependiera de quedarse con un solo mensaje por campo verá ahora todos.
 - El empaquetado valida la API contra la 1.2.0.
