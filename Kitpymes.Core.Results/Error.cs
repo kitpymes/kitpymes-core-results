@@ -15,7 +15,7 @@ using System.Linq;
 /// Error de un <see cref="Result"/>: código estable, mensaje, tipo y, si hace falta, errores por campo.
 /// </summary>
 /// <remarks>
-/// El código sigue la forma <c>&lt;Modulo&gt;.&lt;Motivo&gt;</c> (p. ej. <c>Users.EmailDuplicado</c>): PascalCase,
+/// El código sigue la forma <c>&lt;Modulo&gt;.&lt;Motivo&gt;</c> (p. ej. <c>Users.DuplicateEmail</c>): PascalCase,
 /// ASCII, sin espacios y con al menos un punto. Es contrato con quien lo consume (Angular lo usa para traducir):
 /// una vez publicado no se renombra.
 /// </remarks>

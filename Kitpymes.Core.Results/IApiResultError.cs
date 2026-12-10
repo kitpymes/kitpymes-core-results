@@ -40,7 +40,7 @@ public interface IApiResultError : IApiResultBase
     object? Details { get; }
 
     /// <summary>
-    /// Obtiene el código estable del error (p. ej. <c>Users.EmailDuplicado</c>), para traducir el mensaje sin depender del texto.
+    /// Obtiene el código estable del error (p. ej. <c>Users.DuplicateEmail</c>), para traducir el mensaje sin depender del texto.
     /// </summary>
     string? Code => null;
 
