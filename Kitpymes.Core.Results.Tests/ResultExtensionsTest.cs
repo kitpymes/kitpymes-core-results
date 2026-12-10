@@ -89,9 +89,9 @@ namespace Kitpymes.Core.Results.Tests
         {
             var error = Error.Validation("Users.DatosInvalidos", "Datos inválidos.", new[]
             {
-                new FieldError("Email", "Validations.Requerido", "El email es obligatorio."),
+                new FieldError("Email", "Validations.Required", "El email es obligatorio."),
                 new FieldError("Email", "Validations.Formato", "El email no tiene formato válido."),
-                new FieldError("Nombre", "Validations.Requerido", "El nombre es obligatorio."),
+                new FieldError("Nombre", "Validations.Required", "El nombre es obligatorio."),
             });
 
             var actual = Result<int>.Failure(error).ToApiResult();

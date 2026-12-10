@@ -66,7 +66,7 @@ if (result.IsFailure)
 var name = result.Value.Name; // sin la comprobación de arriba, el compilador avisaría al usar Value (CS8602)
 ```
 
-- **Códigos de error** con la forma `<Modulo>.<Motivo>` (PascalCase, ASCII, sin espacios), por ejemplo `Users.EmailDuplicado`. Son contrato con quien los consume: una vez publicados no se renombran. Las fábricas de `Error` rechazan un código que no siga la forma.
+- **Códigos de error** con la forma `<Modulo>.<Motivo>` (PascalCase, ASCII, sin espacios, en inglés), por ejemplo `Users.DuplicateEmail`. Son contrato con quien los consume: una vez publicados no se renombran. Las fábricas de `Error` rechazan un código que no siga la forma.
 - **Tipos de error:** `Validation`, `NotFound`, `Conflict`, `Unauthorized` (sólo "no identificado"), `Forbidden`, `NotContracted` (módulo no contratado) y `Unexpected`.
 - **Errores por campo** sólo en `Error.Validation(code, message, fields)`, cada uno con campo, código y mensaje.
 - **No hay conversión implícita desde el valor** (`Result<int> r = 5;` no compila): con nulos, interfaces, `Result<Error>` o `Result<Result>` daría errores o éxitos falsos. Se usa `Result.Success(valor)`.
