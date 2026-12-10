@@ -155,6 +155,14 @@ namespace Kitpymes.Core.Results.Tests
         }
 
         [TestMethod]
+        public void FieldError_Passing_InvalidCode_Throws_MessageWithEnglishExample()
+        {
+            var exception = Assert.ThrowsExactly<ArgumentException>(() => new FieldError("Email", "requerido", "Obligatorio."));
+
+            StringAssert.Contains(exception.Message, "(p. ej. Validations.Required)", "El ejemplo del mensaje no es un código en inglés.");
+        }
+
+        [TestMethod]
         public void ErrorType_Passing_AllValues_Returns_SevenStableValues()
         {
             var values = Enum.GetValues<ErrorType>().Select(x => (int)x).ToArray();
