@@ -46,4 +46,9 @@ public enum ErrorType
     /// Fallo inesperado (base de datos caída, bug). Lo devuelve la captura común del mediador.
     /// </summary>
     Unexpected = 6,
+
+    /// <summary>
+    /// Se ha superado el límite de intentos: hay que esperar para repetir la operación.
+    /// </summary>
+    TooManyAttempts = 7,
 }

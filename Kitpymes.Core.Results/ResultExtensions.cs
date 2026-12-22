@@ -21,7 +21,7 @@ public static class ResultExtensions
     /// Traduce un resultado a la respuesta HTTP estándar.
     /// </summary>
     /// <remarks>
-    /// Validation 400, NotFound 404, Conflict 409, Unauthorized 401, Forbidden 403, NotContracted 403 y Unexpected 500.
+    /// Validation 400, NotFound 404, Conflict 409, Unauthorized 401, Forbidden 403, NotContracted 403, TooManyAttempts 429 y Unexpected 500.
     /// Nunca copia detalles internos (excepción, pila) a la respuesta.
     /// </remarks>
     /// <param name="result">Resultado.</param>
@@ -72,6 +72,7 @@ public static class ResultExtensions
         ErrorType.Forbidden => HttpStatusCode.Forbidden,
         ErrorType.NotContracted => HttpStatusCode.Forbidden,
         ErrorType.Unexpected => HttpStatusCode.InternalServerError,
+        ErrorType.TooManyAttempts => HttpStatusCode.TooManyRequests,
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Tipo de error desconocido."),
     };
 
@@ -83,6 +84,7 @@ public static class ResultExtensions
         ErrorType.Unauthorized => "No identificado",
         ErrorType.Forbidden => "Sin permiso",
         ErrorType.NotContracted => "Módulo no contratado",
+        ErrorType.TooManyAttempts => "Demasiados intentos",
         _ => "Error inesperado",
     };
 }
