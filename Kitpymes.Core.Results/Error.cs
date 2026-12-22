@@ -107,6 +107,14 @@ public sealed class Error
     /// <returns>El error.</returns>
     public static Error Unexpected(string code, string message) => Create(code, message, ErrorType.Unexpected, null);
 
+    /// <summary>
+    /// Crea un error de "demasiados intentos".
+    /// </summary>
+    /// <param name="code">Código estable.</param>
+    /// <param name="message">Mensaje legible.</param>
+    /// <returns>El error.</returns>
+    public static Error TooManyAttempts(string code, string message) => Create(code, message, ErrorType.TooManyAttempts, null);
+
     /// <inheritdoc/>
     public override string ToString() => $"{Type} {Code}: {Message}";
 

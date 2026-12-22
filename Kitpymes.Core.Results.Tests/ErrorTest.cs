@@ -20,6 +20,7 @@ namespace Kitpymes.Core.Results.Tests
                 (Error.Forbidden, ErrorType.Forbidden),
                 (Error.NotContracted, ErrorType.NotContracted),
                 (Error.Unexpected, ErrorType.Unexpected),
+                (Error.TooManyAttempts, ErrorType.TooManyAttempts),
             };
 
             foreach (var (factory, expected) in cases)
@@ -163,11 +164,11 @@ namespace Kitpymes.Core.Results.Tests
         }
 
         [TestMethod]
-        public void ErrorType_Passing_AllValues_Returns_SevenStableValues()
+        public void ErrorType_Passing_AllValues_Returns_StableValues()
         {
             var values = Enum.GetValues<ErrorType>().Select(x => (int)x).ToArray();
 
-            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5, 6 }, values);
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5, 6, 7 }, values);
         }
     }
 }

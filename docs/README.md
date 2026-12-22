@@ -67,7 +67,7 @@ var name = result.Value.Name; // sin la comprobación de arriba, el compilador a
 ```
 
 - **Códigos de error** con la forma `<Modulo>.<Motivo>` (PascalCase, ASCII, sin espacios, en inglés), por ejemplo `Users.DuplicateEmail`. Son contrato con quien los consume: una vez publicados no se renombran. Las fábricas de `Error` rechazan un código que no siga la forma.
-- **Tipos de error:** `Validation`, `NotFound`, `Conflict`, `Unauthorized` (sólo "no identificado"), `Forbidden`, `NotContracted` (módulo no contratado) y `Unexpected`.
+- **Tipos de error:** `Validation`, `NotFound`, `Conflict`, `Unauthorized` (sólo "no identificado"), `Forbidden`, `NotContracted` (módulo no contratado), `TooManyAttempts` (límite de intentos superado) y `Unexpected`.
 - **Errores por campo** sólo en `Error.Validation(code, message, fields)`, cada uno con campo, código y mensaje.
 - **No hay conversión implícita desde el valor** (`Result<int> r = 5;` no compila): con nulos, interfaces, `Result<Error>` o `Result<Result>` daría errores o éxitos falsos. Se usa `Result.Success(valor)`.
 - **`Result.FailureFor<TResult>(error)`** crea el fallo de un tipo genérico (`Result` o `Result<T>`); lo usa el mediador.
@@ -80,7 +80,7 @@ var name = result.Value.Name; // sin la comprobación de arriba, el compilador a
 ApiResult response = result.ToApiResult();
 ```
 
-Validation 400, NotFound 404, Conflict 409, Unauthorized 401, Forbidden 403, NotContracted 403, Unexpected 500. Copia `Code`, `Message` y los errores por campo (`FieldErrors` con código y `Errors` por campo); nunca copia excepciones. `ApiResult.Status` es el código que la capa API tiene que poner en la respuesta HTTP: devolver el objeto sin más responde 200.
+Validation 400, NotFound 404, Conflict 409, Unauthorized 401, Forbidden 403, NotContracted 403, TooManyAttempts 429, Unexpected 500. Copia `Code`, `Message` y los errores por campo (`FieldErrors` con código y `Errors` por campo); nunca copia excepciones. `ApiResult.Status` es el código que la capa API tiene que poner en la respuesta HTTP: devolver el objeto sin más responde 200.
 
 ### KPY0003
 

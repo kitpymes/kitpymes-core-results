@@ -37,6 +37,7 @@ namespace Kitpymes.Core.Results.Tests
         [DataRow(ErrorType.Forbidden, HttpStatusCode.Forbidden)]
         [DataRow(ErrorType.NotContracted, HttpStatusCode.Forbidden)]
         [DataRow(ErrorType.Unexpected, HttpStatusCode.InternalServerError)]
+        [DataRow(ErrorType.TooManyAttempts, HttpStatusCode.TooManyRequests)]
         public void ToStatusCode_Passing_ErrorType_Returns_HttpStatus(ErrorType type, HttpStatusCode expected)
         {
             Assert.AreEqual(expected, type.ToStatusCode());
@@ -46,6 +47,15 @@ namespace Kitpymes.Core.Results.Tests
         public void ToStatusCode_Passing_UnknownType_Throws_ArgumentOutOfRangeException()
         {
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => ((ErrorType)99).ToStatusCode());
+        }
+
+        [TestMethod]
+        public void ToApiResult_Passing_TooManyAttempts_Returns_429WithItsTitle()
+        {
+            var actual = Result.Failure(Error.TooManyAttempts("Users.TooManyAttempts", "Espera unos minutos.")).ToApiResult();
+
+            Assert.AreEqual(429, actual.Status);
+            Assert.AreEqual("Demasiados intentos", actual.Title);
         }
 
         [TestMethod]
@@ -61,6 +71,7 @@ namespace Kitpymes.Core.Results.Tests
                     ErrorType.Unauthorized => Error.Unauthorized("Users.Motivo", "Mensaje."),
                     ErrorType.Forbidden => Error.Forbidden("Users.Motivo", "Mensaje."),
                     ErrorType.NotContracted => Error.NotContracted("Users.Motivo", "Mensaje."),
+                    ErrorType.TooManyAttempts => Error.TooManyAttempts("Users.Motivo", "Mensaje."),
                     _ => Error.Unexpected("Users.Motivo", "Mensaje."),
                 };
 
